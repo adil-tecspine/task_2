@@ -29,7 +29,9 @@ class TodoListScreen extends StatelessWidget {
         onPressed: () {
           Navigator.push(
             context,
-            MaterialPageRoute(builder: (context) => const AddTodoScreen()),
+            MaterialPageRoute(
+              builder: (context) => const AddUpdateTodoScreen(),
+            ),
           );
         },
         child: const Icon(Icons.add),

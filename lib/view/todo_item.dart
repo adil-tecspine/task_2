@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:task_2/model/todo.dart';
+import 'package:task_2/view/add_todo_screen.dart';
 import 'package:task_2/view_model/todo_view_model.dart';
 
 class TodoItem extends StatelessWidget {
@@ -21,6 +22,12 @@ class TodoItem extends StatelessWidget {
       },
       child: Card(
         child: ListTile(
+          onTap: () => Navigator.push(
+            context,
+            MaterialPageRoute(
+              builder: (context) => AddUpdateTodoScreen(todo: todo),
+            ),
+          ),
           title: Text(todo.title),
           subtitle: todo.description != null ? Text(todo.description!) : null,
         ),

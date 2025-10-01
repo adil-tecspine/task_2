@@ -3,20 +3,43 @@ import 'package:provider/provider.dart';
 import 'package:task_2/model/todo.dart';
 import 'package:task_2/view_model/todo_view_model.dart';
 
-class AddTodoScreen extends StatefulWidget {
-  const AddTodoScreen({super.key});
+class AddUpdateTodoScreen extends StatefulWidget {
+  const AddUpdateTodoScreen({super.key, this.todo});
+
+  final Todo? todo;
 
   @override
-  State<AddTodoScreen> createState() => _AddTodoScreenState();
+  State<AddUpdateTodoScreen> createState() => _AddUpdateTodoScreenState();
 }
 
-class _AddTodoScreenState extends State<AddTodoScreen> {
+class _AddUpdateTodoScreenState extends State<AddUpdateTodoScreen> {
   final TextEditingController _titleController = TextEditingController();
   final TextEditingController _descriptionController = TextEditingController();
   final _formKey = GlobalKey<FormState>();
 
+  @override
+  void initState() {
+    super.initState();
+    if (widget.todo != null) {
+      _titleController.text = widget.todo!.title;
+      _descriptionController.text = widget.todo!.description ?? '';
+    }
+  }
+
   void onSubmit() {
     if (_formKey.currentState!.validate()) {
+      if (widget.todo != null) {
+        context.read<TodoViewModel>().updateTodo(
+          widget.todo!.copyWith(
+            title: _titleController.text.trim(),
+            description: _descriptionController.text.trim().isNotEmpty
+                ? _descriptionController.text.trim()
+                : null,
+          ),
+        );
+        Navigator.pop(context);
+        return;
+      }
       context.read<TodoViewModel>().addTodo(
         Todo(
           title: _titleController.text.trim(),
@@ -31,7 +54,6 @@ class _AddTodoScreenState extends State<AddTodoScreen> {
 
   @override
   void dispose() {
-    // TODO: implement dispose
     super.dispose();
     _titleController.dispose();
     _descriptionController.dispose();
