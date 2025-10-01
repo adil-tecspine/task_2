@@ -13,17 +13,28 @@ class AddTodoScreen extends StatefulWidget {
 class _AddTodoScreenState extends State<AddTodoScreen> {
   final TextEditingController _titleController = TextEditingController();
   final TextEditingController _descriptionController = TextEditingController();
+  final _formKey = GlobalKey<FormState>();
 
   void onSubmit() {
-    context.read<TodoViewModel>().addTodo(
-      Todo(
-        title: _titleController.text.trim(),
-        description: _descriptionController.text.trim().isNotEmpty
-            ? _descriptionController.text.trim()
-            : null,
-      ),
-    );
-    Navigator.pop(context);
+    if (_formKey.currentState!.validate()) {
+      context.read<TodoViewModel>().addTodo(
+        Todo(
+          title: _titleController.text.trim(),
+          description: _descriptionController.text.trim().isNotEmpty
+              ? _descriptionController.text.trim()
+              : null,
+        ),
+      );
+      Navigator.pop(context);
+    }
+  }
+
+  @override
+  void dispose() {
+    // TODO: implement dispose
+    super.dispose();
+    _titleController.dispose();
+    _descriptionController.dispose();
   }
 
   @override
@@ -32,28 +43,45 @@ class _AddTodoScreenState extends State<AddTodoScreen> {
       appBar: AppBar(title: const Text('Add Todo')),
       body: Padding(
         padding: const EdgeInsets.all(16.0),
-        child: Column(
-          spacing: 20,
-          children: [
-            TextField(
-              controller: _titleController,
-              decoration: const InputDecoration(
-                labelText: 'Title',
-                border: OutlineInputBorder(),
-              ),
-            ),
-            Expanded(
-              child: TextField(
-                controller: _descriptionController,
+        child: Form(
+          key: _formKey,
+          child: Column(
+            spacing: 20,
+            children: [
+              TextFormField(
+                controller: _titleController,
                 decoration: const InputDecoration(
-                  labelText: 'Description',
+                  labelText: 'Title',
                   border: OutlineInputBorder(),
                 ),
+                autovalidateMode: AutovalidateMode.onUserInteraction,
+                validator: (value) {
+                  value = value?.trim();
+                  if (value == null || value.isEmpty) {
+                    return 'This field is required'; // Error message if empty
+                  }
+                  return null; // No error
+                },
               ),
-            ),
-            const SizedBox(height: 16.0),
-            ElevatedButton(onPressed: onSubmit, child: const Text('Add Todo')),
-          ],
+              Expanded(
+                child: TextFormField(
+                  controller: _descriptionController,
+                  decoration: const InputDecoration(
+                    labelText: 'Description',
+                    alignLabelWithHint: true,
+                    border: OutlineInputBorder(),
+                  ),
+                  maxLines: 150,
+                  minLines: 150,
+                ),
+              ),
+              const SizedBox(height: 16.0),
+              ElevatedButton(
+                onPressed: onSubmit,
+                child: const Text('Add Todo'),
+              ),
+            ],
+          ),
         ),
       ),
     );
