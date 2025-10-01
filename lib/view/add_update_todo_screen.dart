@@ -71,6 +71,7 @@ class _AddUpdateTodoScreenState extends State<AddUpdateTodoScreen> {
               ? AppConstants.updateTodoAppbarTitle
               : AppConstants.addTodoAppbarTitle,
         ),
+        centerTitle: true,
       ),
       body: Padding(
         padding: AppConstants.allPadding16,
