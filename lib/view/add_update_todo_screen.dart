@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:task_2/model/todo.dart';
+import 'package:task_2/utlis/app_constants.dart';
 import 'package:task_2/view_model/todo_view_model.dart';
 
 class AddUpdateTodoScreen extends StatefulWidget {
@@ -64,18 +65,24 @@ class _AddUpdateTodoScreenState extends State<AddUpdateTodoScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: Text(isUpdate ? 'Update Todo' : 'Add Todo')),
+      appBar: AppBar(
+        title: Text(
+          isUpdate
+              ? AppConstants.updateTodoAppbarTitle
+              : AppConstants.addTodoAppbarTitle,
+        ),
+      ),
       body: Padding(
-        padding: const EdgeInsets.all(16.0),
+        padding: AppConstants.allPadding16,
         child: Form(
           key: _formKey,
           child: Column(
-            spacing: 20,
+            spacing: AppConstants.spacing,
             children: [
               TextFormField(
                 controller: _titleController,
-                decoration: const InputDecoration(
-                  labelText: 'Title',
+                decoration: InputDecoration(
+                  labelText: AppConstants.todoTitleHint,
                   border: OutlineInputBorder(),
                 ),
                 autofocus: true,
@@ -83,7 +90,7 @@ class _AddUpdateTodoScreenState extends State<AddUpdateTodoScreen> {
                 validator: (value) {
                   value = value?.trim();
                   if (value == null || value.isEmpty) {
-                    return 'This field is required'; // Error message if empty
+                    return AppConstants.requiredError; // Error message if empty
                   }
                   return null; // No error
                 },
@@ -91,8 +98,8 @@ class _AddUpdateTodoScreenState extends State<AddUpdateTodoScreen> {
               Expanded(
                 child: TextFormField(
                   controller: _descriptionController,
-                  decoration: const InputDecoration(
-                    labelText: 'Description',
+                  decoration: InputDecoration(
+                    labelText: AppConstants.todoDescriptionHint,
                     alignLabelWithHint: true,
                     border: OutlineInputBorder(),
                   ),
@@ -100,12 +107,15 @@ class _AddUpdateTodoScreenState extends State<AddUpdateTodoScreen> {
                   minLines: 150,
                 ),
               ),
-              const SizedBox(height: 16.0),
               SizedBox(
                 width: double.infinity,
                 child: ElevatedButton(
                   onPressed: onSubmit,
-                  child: Text(isUpdate ? 'Update Todo' : 'Add Todo'),
+                  child: Text(
+                    isUpdate
+                        ? AppConstants.updateTodoAppbarTitle
+                        : AppConstants.addTodoAppbarTitle,
+                  ),
                 ),
               ),
             ],
