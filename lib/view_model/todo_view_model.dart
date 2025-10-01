@@ -1,3 +1,5 @@
+import 'dart:developer';
+
 import 'package:flutter/material.dart';
 import 'package:task_2/data/todo_repository.dart';
 import 'package:task_2/model/todo.dart';
@@ -23,6 +25,8 @@ class TodoViewModel extends ChangeNotifier {
   }
 
   Future<void> updateTodo(Todo todo) async {
+    log('Old Todos: ${_todos.toString()}');
+    log('Updated Todo: ${todo.toString()}');
     await TodoRepository().updateTodo(todo);
     final index = _todos.indexWhere((t) => t.id == todo.id);
     if (index != -1) {

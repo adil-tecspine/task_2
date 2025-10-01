@@ -14,12 +14,20 @@ class Todo extends HiveObject {
   @HiveField(2)
   String? description;
 
-  Todo({required this.title, this.description}) : id = uuid.v4();
+  Todo({required this.id, required this.title, this.description});
+
+  factory Todo.newTodo({required String title, String? description}) =>
+      Todo(id: uuid.v4(), title: title, description: description);
 
   Todo copyWith({String? title, String? description}) {
     return Todo(
+      id: id,
       title: title ?? this.title,
       description: description ?? this.description,
     );
   }
+
+  @override
+  String toString() =>
+      'Todo(id: $id, title: $title, description: $description)';
 }

@@ -44,7 +44,7 @@ class _AddUpdateTodoScreenState extends State<AddUpdateTodoScreen> {
         return;
       }
       context.read<TodoViewModel>().addTodo(
-        Todo(
+        Todo.newTodo(
           title: _titleController.text.trim(),
           description: _descriptionController.text.trim().isNotEmpty
               ? _descriptionController.text.trim()
