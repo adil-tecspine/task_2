@@ -1,7 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:task_2/model/todo.dart';
-import 'package:task_2/utlis/app_constants.dart';
+import 'package:task_2/utlis/dimen.dart';
+import 'package:task_2/utlis/string_resources.dart';
 import 'package:task_2/view_model/todo_view_model.dart';
 
 class AddUpdateTodoScreen extends StatefulWidget {
@@ -68,22 +69,22 @@ class _AddUpdateTodoScreenState extends State<AddUpdateTodoScreen> {
       appBar: AppBar(
         title: Text(
           isUpdate
-              ? AppConstants.updateTodoAppbarTitle
-              : AppConstants.addTodoAppbarTitle,
+              ? StringResources.updateTodoAppbarTitle
+              : StringResources.addTodoAppbarTitle,
         ),
         centerTitle: true,
       ),
       body: Padding(
-        padding: AppConstants.allPadding16,
+        padding: EdgeInsets.all(Dimen.padding16),
         child: Form(
           key: _formKey,
           child: Column(
-            spacing: AppConstants.spacing,
+            spacing: Dimen.padding20,
             children: [
               TextFormField(
                 controller: _titleController,
                 decoration: InputDecoration(
-                  labelText: AppConstants.todoTitleHint,
+                  labelText: StringResources.todoTitleHint,
                   border: OutlineInputBorder(),
                 ),
                 autofocus: true,
@@ -91,7 +92,8 @@ class _AddUpdateTodoScreenState extends State<AddUpdateTodoScreen> {
                 validator: (value) {
                   value = value?.trim();
                   if (value == null || value.isEmpty) {
-                    return AppConstants.requiredError; // Error message if empty
+                    return StringResources
+                        .requiredError; // Error message if empty
                   }
                   return null; // No error
                 },
@@ -100,7 +102,7 @@ class _AddUpdateTodoScreenState extends State<AddUpdateTodoScreen> {
                 child: TextFormField(
                   controller: _descriptionController,
                   decoration: InputDecoration(
-                    labelText: AppConstants.todoDescriptionHint,
+                    labelText: StringResources.todoDescriptionHint,
                     alignLabelWithHint: true,
                     border: OutlineInputBorder(),
                   ),
@@ -114,8 +116,8 @@ class _AddUpdateTodoScreenState extends State<AddUpdateTodoScreen> {
                   onPressed: onSubmit,
                   child: Text(
                     isUpdate
-                        ? AppConstants.updateTodoAppbarTitle
-                        : AppConstants.addTodoAppbarTitle,
+                        ? StringResources.updateTodoAppbarTitle
+                        : StringResources.addTodoAppbarTitle,
                   ),
                 ),
               ),

@@ -1,7 +1,7 @@
 import 'package:hive/hive.dart';
 import 'package:uuid/uuid.dart';
 
-part 'todo.g.dart'; // This will be generated
+part 'todo.g.dart';
 
 const uuid = Uuid();
 

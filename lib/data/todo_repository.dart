@@ -1,6 +1,7 @@
 import 'package:hive/hive.dart';
 import 'package:task_2/model/todo.dart';
 import 'package:task_2/utlis/app_constants.dart';
+import 'package:task_2/utlis/string_resources.dart';
 
 class TodoRepository {
   final String boxName = AppConstants.todosBox;
@@ -29,7 +30,7 @@ class TodoRepository {
   Future<void> deleteTodo(String id) async {
     final todoToDelete = box.values.firstWhere(
       (todo) => todo.id == id,
-      orElse: () => throw Exception(AppConstants.todoNotFoundException),
+      orElse: () => throw Exception(StringResources.todoNotFoundException),
     );
     await todoToDelete.delete();
   }
@@ -45,7 +46,7 @@ class TodoRepository {
     if (index != -1) {
       await box.putAt(index, todo);
     } else {
-      throw Exception(AppConstants.todoNotFoundException);
+      throw Exception(StringResources.todoNotFoundException);
     }
   }
 }

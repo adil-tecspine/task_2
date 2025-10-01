@@ -4,6 +4,7 @@ import 'package:provider/provider.dart';
 import 'package:task_2/model/todo.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:task_2/utlis/app_constants.dart';
+import 'package:task_2/utlis/string_resources.dart';
 import 'package:task_2/view/todo_list_screen.dart';
 import 'package:task_2/view_model/todo_view_model.dart';
 
@@ -24,7 +25,7 @@ class MyApp extends StatelessWidget {
     return ChangeNotifierProvider(
       create: (_) => TodoViewModel(),
       child: MaterialApp(
-        title: AppConstants.appTitle,
+        title: StringResources.appTitle,
         theme: ThemeData(primarySwatch: Colors.blue),
         home: TodoListScreen(),
       ),
