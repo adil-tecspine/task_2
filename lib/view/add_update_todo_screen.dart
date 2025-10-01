@@ -78,6 +78,7 @@ class _AddUpdateTodoScreenState extends State<AddUpdateTodoScreen> {
                   labelText: 'Title',
                   border: OutlineInputBorder(),
                 ),
+                autofocus: true,
                 autovalidateMode: AutovalidateMode.onUserInteraction,
                 validator: (value) {
                   value = value?.trim();
@@ -100,9 +101,12 @@ class _AddUpdateTodoScreenState extends State<AddUpdateTodoScreen> {
                 ),
               ),
               const SizedBox(height: 16.0),
-              ElevatedButton(
-                onPressed: onSubmit,
-                child: Text(isUpdate ? 'Update Todo' : 'Add Todo'),
+              SizedBox(
+                width: double.infinity,
+                child: ElevatedButton(
+                  onPressed: onSubmit,
+                  child: Text(isUpdate ? 'Update Todo' : 'Add Todo'),
+                ),
               ),
             ],
           ),
