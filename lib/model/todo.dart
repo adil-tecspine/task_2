@@ -1,6 +1,9 @@
 import 'package:hive/hive.dart';
+import 'package:uuid/uuid.dart';
 
 part 'todo.g.dart'; // This will be generated
+
+const uuid = Uuid();
 
 @HiveType(typeId: 0)
 class Todo extends HiveObject {
@@ -9,7 +12,7 @@ class Todo extends HiveObject {
   @HiveField(1)
   String title;
   @HiveField(2)
-  String description;
+  String? description;
 
-  Todo({required this.id, required this.title, required this.description});
+  Todo({required this.title, this.description}) : id = uuid.v4();
 }
